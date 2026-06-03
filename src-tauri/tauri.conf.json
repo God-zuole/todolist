@@ -19,6 +19,7 @@
         "decorations": false,
         "skipTaskbar": true,
         "resizable": true,
+        "shadow": false,
         "visible": false,
         "dragDropEnabled": false,
         "maximizable": false

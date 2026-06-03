@@ -105,9 +105,26 @@ pub fn disable_maximize(hwnd: HWND) {
     unsafe {
         eprintln!("disable_maximize called, hwnd={}", hwnd as usize);
 
+        // 移除窗口装饰（边框、标题栏）
         let style = GetWindowLongW(hwnd, GWL_STYLE);
-        let new_style = (style as u32) & !(WS_MAXIMIZEBOX as u32);
+        let new_style = (style as u32)
+            & !(WS_MAXIMIZEBOX as u32)
+            & !(WS_CAPTION as u32)
+            & !(WS_THICKFRAME as u32)
+            & !(WS_BORDER as u32)
+            & !(WS_DLGFRAME as u32)
+            & !(WS_SYSMENU as u32)
+            & !(WS_MINIMIZEBOX as u32);
         SetWindowLongW(hwnd, GWL_STYLE, new_style as i32);
+
+        // 移除扩展窗口样式
+        let ex_style = GetWindowLongW(hwnd, GWL_EXSTYLE);
+        let new_ex_style = (ex_style as u32)
+            & !(WS_EX_WINDOWEDGE as u32)
+            & !(WS_EX_DLGMODALFRAME as u32)
+            & !(WS_EX_CLIENTEDGE as u32)
+            & !(WS_EX_STATICEDGE as u32);
+        SetWindowLongW(hwnd, GWL_EXSTYLE, new_ex_style as i32);
 
         let old_proc = SetWindowLongW(hwnd, GWLP_WNDPROC, subclass_wnd_proc as isize as i32);
         eprintln!("SetWindowLongW GWLP_WNDPROC returned old_proc={}", old_proc);

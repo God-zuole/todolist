@@ -294,19 +294,20 @@ function App() {
       width: '100%',
       overflow: 'hidden',
     }}>
-      <div style={{ 
+      <div style={{
         width: `${100 / fontScale}%`,
         height: `${100 / fontScale}vh`,
         transform: `scale(${fontScale})`,
         transformOrigin: 'top left',
-        display: 'flex', 
+        display: 'flex',
         flexDirection: 'column',
         background: `rgba(${hexToRgb(backgroundColor)}, ${opacity})`,
         backdropFilter: 'blur(10px)',
         borderRadius: '12px',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        border: 'none',
         color: fontColor,
         fontFamily: fontFamily,
+        overflow: 'hidden',
       }}>
         {currentProjectId === null ? (
           <ProjectList
